@@ -79,7 +79,7 @@ $\log\cc$~\cite{wooldridge2010}. Її значення інтерпретаці�
 читати виміряний однофакторний показник за заданого шляху конкурентності;
 розділ~\ref{sec:exp} перевіряє узгодженість лише в дослідженому розгортанні.
 
-\begin{Proposition}[Ідентифікованість показника консенсусу]
+\begin{Proposition}[Асимптотичний однофакторний показник за шляху конкурентності]
 \label{prop:identifiability}
 Нехай $(x_{i},\eta_{i},\varepsilon_{i})$, $i=1,\dots,m$, незалежні, де
 $x_{i}=\log\n_{i}$ і
@@ -91,13 +91,13 @@ $\E[\eta_{i}^{2}\mid x_{i}]$, $\E[\varepsilon_{i}^{2}\mid x_{i},\eta_{i}]$ об�
 сталою~$M$. Якщо вибіркова дисперсія $x_{i}$
 збігається до границі $s^{2}>0$, то нахил МНК $\ahat_{m}$ залежності
 $\log\TPSn_{i}$ лише від $x_{i}$ задовольняє
-$\ahat_{m}\xrightarrow{\Prob}\gamma\lambda-\beta$ при $m\to\infty$.
-Зокрема $\ahat>0\iff\lambda>\beta/\gamma$ і $\ahat=-\beta\iff\lambda=0$.
+$\ahat_{m}\xrightarrow{\Prob}\alpha\eqdef\gamma\lambda-\beta$ при $m\to\infty$.
+Для границі $\alpha>0\iff\lambda>\beta/\gamma$ і $\alpha=-\beta\iff\lambda=0$.
 \end{Proposition}
 
 \begin{Proof}
 Підстановка дає $\log\TPSn_{i}=a+\alpha x_{i}+u_{i}$ з
-$\alpha=\gamma\lambda-\beta$ і $u_{i}=\varepsilon_{i}+\gamma\eta_{i}$, отже
+$u_{i}=\varepsilon_{i}+\gamma\eta_{i}$, отже
 $\E[u_{i}\mid x_{i}]=0$ і $\E[u_{i}^{2}\mid x_{i}]\le\bar M\eqdef2(1+\gamma^{2})M$;
 $u_{i}$ умовно некорельовані за $x=(x_{1},\dots,x_{m})$. Нахил МНК дорівнює
 $\alpha+\sum_{i}(x_{i}-\bar x)u_{i}/\sum_{i}(x_{i}-\bar x)^{2}$; другий доданок

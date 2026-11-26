@@ -41,12 +41,13 @@ $\resBetaFull\pm\resBetaFullSE$ (на $\resBetaGapFull$ стандартної �
 ($\n\le\resSmallNmax$); вікно $[\resNminCase,\resNmaxCase]$ за побудовою
 однакове для кожної. Спад $(\csat,\theta)=(\resCsat\pm\resCsatSE,\,\resTheta\pm\resThetaSE)$
 підігнано за $\resSatRuns$ прогонами при $\n=7$, $\cc\in\{1,\dots,64\}$; оцінки
-корельовані ($\hat\rho=\resCsatThetaCorr$), бутстреп-інтервали 95\,\%:
+корельовані ($\corrct=\resCsatThetaCorr$), бутстреп-інтервали 95\,\%:
 $\cc_{\mathrm{peak}}\in[\resCpeakLo,\resCpeakHi]$ і
 $\theta\in[\resThetaLo,\resThetaHi]$, а виграш порівняно зі степеневим
 законом скромний ($\Delta\mathrm{AIC}=N\ln(\mathrm{RSS}_{\mathrm{степ}}/\mathrm{RSS}_{\mathrm{спад}})-4
-=\resSatDeltaAIC$ для $N=\resSatRuns$, RSS за шкалою пропускної здатності, два
-додаткові параметри; додатне значення слабко на користь моделі зі спадом).
+=\resSatDeltaAIC$ для $N=\resSatRuns$, за припущення незалежних гомоскедастичних
+залишків за шкалою пропускної здатності та двох додаткових параметрів;
+додатне значення слабко на користь моделі зі спадом).
 Виміряна пропускна
 здатність при $\cc=32,64$ пласка ($\resTpsCthirtytwo$, $\resTpsCsixtyfour$~TPS),
 а не спадна, тож спад слабо ідентифікований і не підтриманий за $\cc=64$;
@@ -93,7 +94,8 @@ $\kappaScale=\resKappa$; вікно $[\resNminCase,\resNmaxCase]$; штрихп�
 \emph{X2 --- режим квот.}
 X2 вимірює $\n\in\{4,7,13\}$ при $\cc=16$ за $\resXtwoRepsMin$--$\resXtwoRepsMax$
 прогонів у комірці. Частковий $F$-тест взаємодії
-квота\,$\times\log\n$ відхиляє спільний нахил ($p=\resQinvP$):
+квота\,$\times\log\n$ відхиляє спільний нахил
+($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$):
 $\beta=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
 $\resBetaQhigh\pm\resBetaQhighSE$ при $\q=0.20,0.25,0.33$. Нормована
 пропускна здатність $\TPS/\q$ також не стала за~$\q$: від $\q=0.25$ до $0.33$ вона
@@ -118,7 +120,7 @@ $\beta=\resBetaRttZero$ при $0$~мс і $\resBetaRttHigh$ при $200$~мс R
 За $\resDetRuns$ прогонами з ін'єкцією відмов об'єднана ROC має
 AUC$\,=\,\resAuc$ (95\,\% бутстреп-інтервал за прогонами
 $[\resAucLo,\resAucHi]$; рис.~\ref{fig:roc}), тобто майже випадковий рівень;
-$\rho$ не ідентифікується і покладається рівним~$0$
+$\rhof$ не ідентифікується, а $\rhof=0$ --- припущення, а не вимірювання
 (підрозділ~\ref{sec:detection}).
 
 \begin{table}[!t]

@@ -39,12 +39,13 @@ $\resBetaSmallN$. Across these regions $\kappaScale$ ranges from $\resKappaFull$
 by construction. The
 roll-off $(\csat,\theta)=(\resCsat\pm\resCsatSE,\,\resTheta\pm\resThetaSE)$ is
 fitted on $\resSatRuns$ runs at $\n=7$, $\cc\in\{1,\dots,64\}$; the estimates are
-correlated ($\hat\rho=\resCsatThetaCorr$), bootstrap 95\,\% intervals are
+correlated ($\corrct=\resCsatThetaCorr$), bootstrap 95\,\% intervals are
 $\cc_{\mathrm{peak}}\in[\resCpeakLo,\resCpeakHi]$ and
 $\theta\in[\resThetaLo,\resThetaHi]$, and the gain over a pure power law is
 modest ($\Delta\mathrm{AIC}=N\ln(\mathrm{RSS}_{\mathrm{power}}/\mathrm{RSS}_{\mathrm{roll\text{-}off}})-4
-=\resSatDeltaAIC$ for $N=\resSatRuns$, RSS on the throughput scale, two extra
-parameters; positive favours the roll-off model, weakly). Observed throughput is flat at
+=\resSatDeltaAIC$ for $N=\resSatRuns$, assuming independent homoscedastic
+residuals on the throughput scale and two extra parameters; positive favours the
+roll-off model, weakly). Observed throughput is flat at
 $\cc=32,64$ ($\resTpsCthirtytwo$, $\resTpsCsixtyfour$~TPS), not decaying, so the
 roll-off is weakly identified and unsupported beyond $\cc=64$; sizing at
 $\cc=\resCstar$ does not depend on it.
@@ -91,7 +92,8 @@ calibration limit $\n=\resCalibNmax$}
 \emph{X2 --- quota regime.}
 X2 measures $\n\in\{4,7,13\}$ at $\cc=16$ with $\resXtwoRepsMin$--$\resXtwoRepsMax$
 runs per cell. The partial $F$-test for
-quota\,$\times\log\n$ interaction rejects a common slope ($p=\resQinvP$):
+quota\,$\times\log\n$ interaction rejects a common slope
+($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$):
 $\beta=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
 $\resBetaQhigh\pm\resBetaQhighSE$ at $\q=0.20,0.25,0.33$. Normalized
 throughput $\TPS/\q$ is not constant in~$\q$ either: from $\q=0.25$ to $0.33$ it
@@ -115,8 +117,9 @@ size of the WAN penalty, not a latency law.
 \emph{X5 --- detector.}
 Over $\resDetRuns$ fault-injection runs the pooled ROC has
 AUC$\,=\,\resAuc$ (95\,\% bootstrap interval over runs
-$[\resAucLo,\resAucHi]$; Figure~\ref{fig:roc}), i.e.\ near chance; $\rho$ is not
-identifiable and is set to~$0$ (Section~\ref{sec:detection}).
+$[\resAucLo,\resAucHi]$; Figure~\ref{fig:roc}), i.e.\ near chance; $\rhof$ is not
+identifiable, and $\rhof=0$ is an assumption, not a measurement
+(Section~\ref{sec:detection}).
 
 \emph{X7/X8 --- coverage, comparison, and ablation.}
 A refit on the $\resCalibRuns$ fault-free runs with

@@ -3,7 +3,7 @@
 
 The workflow combines a throughput chance constraint with an optional detection
 constraint; any detector with calibrated per-round failure parameters
-$(\pd,\pf,\rho)$ plugs in.
+$(\pd,\pf,\rhof)$ plugs in.
 
 \subsection{Definitions and assumptions}
 
@@ -22,9 +22,9 @@ flagged.
 \label{as:rho}
 Let $X_{ij}$ indicate that validator $i\in B$ fails round~$j$. The $X_{ij}$ are
 independent across rounds; across validators they are exchangeable with pairwise
-correlation $\rho\in[0,1)$, and $\rho=0$ is taken to mean full independence
+correlation $\rhof\in[0,1)$, and $\rhof=0$ is taken to mean full independence
 (zero correlation alone would not suffice). The effective sample size of their
-mean is reduced by the design effect $1+(\kf-1)\rho$ in the sense of
+mean is reduced by the design effect $1+(\kf-1)\rhof$ in the sense of
 Kish~\cite{kish1965}.
 \end{Assumption}
 
@@ -47,12 +47,12 @@ counts (Section~\ref{sec:exp}).
 With $\kf=\lceil\phi\n\rceil$, a miss means that no member of $B$ is flagged, so
 the mean failure rate over $B$ stays at or below $\thr$; $\pd$ is the per-round
 failure probability of a faulty validator and $\thr$ the detector threshold on
-the failure rate. For independent members ($\rho=0$), Hoeffding's
+the failure rate. For independent members ($\rhof=0$), Hoeffding's
 inequality~\cite{hoeffding1963} bounds this by $\exp\{-2\w\kf(\pd-\thr)^{2}\}$.
-For $\rho>0$ we replace $\w\kf$ by $\neff=\kf\w/(1+(\kf-1)\rho)$ following
+For $\rhof>0$ we replace $\w\kf$ by $\neff=\kf\w/(1+(\kf-1)\rhof)$ following
 Kish~\cite{kish1965}:\label{st:rho}
 \begin{equation}
-\pmiss(\n,\w)\lesssim\exp\!\Bigl\{-\frac{2\w\kf(\pd-\thr)^{2}}{1+(\kf-1)\rho}\Bigr\}.
+\pmiss(\n,\w)\lesssim\exp\!\Bigl\{-\frac{2\w\kf(\pd-\thr)^{2}}{1+(\kf-1)\rhof}\Bigr\}.
 \label{eq:pmiss}
 \end{equation}
 This step is a heuristic, not a consequence of Hoeffding's inequality, which
@@ -62,7 +62,7 @@ certificate. Its exponent is nondecreasing in $\n$ and $\w$. Since
 $\kf=\lceil\phi\n\rceil$ depends on~$\n$, the cut $\pmiss\le\epss$ is
 \begin{equation}
 \nmin=\min\Bigl\{\n\in\mathbb{N}:\;
-\exp\!\Bigl[-\tfrac{2\w\kf(\pd-\thr)^{2}}{1+(\kf-1)\rho}\Bigr]\le\epss,\;
+\exp\!\Bigl[-\tfrac{2\w\kf(\pd-\thr)^{2}}{1+(\kf-1)\rhof}\Bigr]\le\epss,\;
 \kf=\lceil\phi\n\rceil\Bigr\},
 \label{eq:nmin}
 \end{equation}
@@ -86,7 +86,8 @@ its trade-off is not demonstrated here.
 
 \begin{Problem}[Validator-set sizing]
 \label{prob:sizing}
-Given peak demand $\Dpk$, levels $\epsp,\epss$, window~$\w$, faulty fraction
+Given peak demand $\Dpk$, levels $\epsp\in(0,\tfrac12]$ and $\epss$, window~$\w$,
+faulty fraction
 $\phi$, production scale-up $\kappaScale>0$ from \RNM{} units to absolute
 throughput, and nondecreasing $\Cost(\n)$, minimize $\Cost(\n)$ subject to
 $\Prob[\kappaScale\cdot\TPSn(\n,\cc^{\star})\ge\Dpk]\ge1-\epsp$ and
@@ -105,9 +106,10 @@ h(\n)\eqdef\log(\kappaScale\,\Tzero\,\gfun(\cc^{\star})/\Dpk)
 \end{equation}
 On the extrapolation range the predictive variance $\hat V$ is a convex quadratic
 in $\log\n$ with vertex at $\n\approx\resVertexN$, hence nondecreasing for
-$\n\ge7$; with $\beta>0$ this makes $h$ strictly decreasing for $\n\ge7$
-(analytically). For $4\le\n\le7$ monotonicity is only checked numerically on the
-integers.
+$\n\ge7$; since $\zq_{1-\epsp}\ge0$ for $\epsp\le\tfrac12$ and $\beta>0$, $h$ is
+then strictly decreasing for $\n\ge7$ (analytically). For $4\le\n\le7$ it is
+only checked numerically: $h(4)=\resHFour>h(5)=\resHFive>h(6)=\resHSix>h(7)=\resHSeven$
+(at the sizing scale $\kappaScale$ of Section~\ref{sec:case}).
 
 \begin{Proposition}[Feasibility window]
 \label{prop:window}

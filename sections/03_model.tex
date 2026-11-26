@@ -77,7 +77,7 @@ $\log\cc$~\cite{wooldridge2010}. Its value is interpretive: it shows how to read
 a measured single-factor exponent under a stated concurrency path;
 Section~\ref{sec:exp} checks consistency in the evaluated deployment only.
 
-\begin{Proposition}[Identifiability of the consensus exponent]
+\begin{Proposition}[Asymptotic single-factor exponent under a concurrency path]
 \label{prop:identifiability}
 Let $(x_{i},\eta_{i},\varepsilon_{i})$, $i=1,\dots,m$, be independent, with
 $x_{i}=\log\n_{i}$ and
@@ -89,13 +89,13 @@ $\E[\eta_{i}^{2}\mid x_{i}]$, $\E[\varepsilon_{i}^{2}\mid x_{i},\eta_{i}]$ are
 bounded by a constant~$M$. If the sample variance of $x_{i}$
 converges to a limit $s^{2}>0$, the OLS slope $\ahat_{m}$ of
 $\log\TPSn_{i}$ on $x_{i}$ alone satisfies
-$\ahat_{m}\xrightarrow{\Prob}\gamma\lambda-\beta$ as $m\to\infty$.
-In particular $\ahat>0\iff\lambda>\beta/\gamma$, and $\ahat=-\beta\iff\lambda=0$.
+$\ahat_{m}\xrightarrow{\Prob}\alpha\eqdef\gamma\lambda-\beta$ as $m\to\infty$.
+For the limit, $\alpha>0\iff\lambda>\beta/\gamma$ and $\alpha=-\beta\iff\lambda=0$.
 \end{Proposition}
 
 \begin{Proof}
 Substitution gives $\log\TPSn_{i}=a+\alpha x_{i}+u_{i}$ with
-$\alpha=\gamma\lambda-\beta$ and $u_{i}=\varepsilon_{i}+\gamma\eta_{i}$, so
+$u_{i}=\varepsilon_{i}+\gamma\eta_{i}$, so
 $\E[u_{i}\mid x_{i}]=0$ and $\E[u_{i}^{2}\mid x_{i}]\le\bar M\eqdef2(1+\gamma^{2})M$;
 the $u_{i}$ are conditionally uncorrelated given $x=(x_{1},\dots,x_{m})$. The
 OLS slope is $\alpha+\sum_{i}(x_{i}-\bar x)u_{i}/\sum_{i}(x_{i}-\bar x)^{2}$; the

@@ -200,6 +200,9 @@ def main() -> int:
     e.num("resBetaQmid", beta_at("0.25"), todo="beta(q=0.25)")
     e.num("resBetaQhigh", beta_at("0.33"), todo="beta(q=0.33)")
     e.num("resQinvP", qinv.get("p_value"), todo="p-value")
+    e.num("resQinvF", qinv.get("f_stat"), "{:.2f}", todo="X2 F statistic")
+    e.num("resQinvDfOne", qinv.get("df1"), "{:.0f}", todo="X2 df1")
+    e.num("resQinvDfTwo", qinv.get("df2"), "{:.0f}", todo="X2 df2")
     ds = load_csv(args.inp / "dataset.csv")
 
     def x2_tps(q: float, n: int):
@@ -357,6 +360,9 @@ def main() -> int:
     e.raw("resKappaMode", sizing.get("kappa_mode"), todo="kappa_mode")
     e.num("resCstar", sizing.get("concurrency"), "{:.0f}", todo="c operating")
     e.num("resNminCase", sizing.get("n_min"), "{:.0f}", todo="n_min")
+    _h = {int(p["n"]): p["h"] for p in sizing.get("curve", [])}
+    for _n, _tag in ((4, "Four"), (5, "Five"), (6, "Six"), (7, "Seven")):
+        e.num(f"resH{_tag}", _h.get(_n), "{:.2f}", todo=f"h({_n})")
     e.num("resNmaxCase", sizing.get("n_max"), "{:.0f}", todo="n_max")
     e.num("resNoptCase", sizing.get("n_opt"), "{:.0f}", todo="n*")
     e.num("resDetectorThr", (fit.get("detector") or {}).get("thr"),
