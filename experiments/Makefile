@@ -46,5 +46,17 @@ paper:
 	pdflatex -interaction=nonstopmode paper3.tex
 	pdflatex -interaction=nonstopmode paper3.tex
 
+# Reproducibility check: regenerate every number from data/raw into a scratch
+# directory and fail if the committed numbers.tex or fit.json differ.
+.PHONY: check-numbers
+check-numbers:
+	mkdir -p build/_check
+	$(PY) $(EXP)/analysis/fit_bifactor.py --in $(RAW) --out build/_check
+	$(PY) $(EXP)/analysis/bootstrap_pi.py --in build/_check --out build/_check
+	$(PY) $(EXP)/analysis/sizing.py --in build/_check --out build/_check
+	$(PY) $(EXP)/analysis/emit_numbers_tex.py --in build/_check \
+	    --out build/_check/numbers.tex --core-hours 27.2
+	diff -u numbers.tex build/_check/numbers.tex && echo "numbers.tex reproduced"
+
 clean:
 	rm -f *.aux *.log *.out *.toc *.bbl *.blg paper3.pdf

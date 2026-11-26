@@ -14,9 +14,10 @@ Assumption~\ref{as:separable} the scale-up $\kappaScale$ is the per-validator
 core count of the target hardware class. Linearity of throughput in the quota is
 the key assumption and the main extrapolation risk:
 $\kappaScale=\resKappa$ cores is $\approx\resKappaQuotaRatio$ times the
-calibrated $\q=0.25$, whereas X2 already shows throughput ceasing to grow at
-$\q=0.33$. $\kappaScale$ is therefore a hardware requirement to verify, not a
-measured capability. With free $\kappaScale$, Problem~\ref{prob:sizing} takes
+calibrated $\q=0.25$, whereas X2 shows $\TPS/\q$ varying with~$\q$ in both
+directions. $\kappaScale$ is therefore a conditional what-if, not a measured
+capability; if the plateau at $\n=4$ is a ceiling of the stack, no
+$\kappaScale$ reaches $\Dpk$. With free $\kappaScale$, Problem~\ref{prob:sizing} takes
 \begin{equation}
 \kappaScale^{\star}
 =\frac{\Dpk}{\underline{\TPSn}_{1-\epsp}(4,\cc^{\star})},
@@ -57,5 +58,5 @@ detector with $J$ bounded away from zero and calibrated per-round parameters.
 
 \emph{Infrastructure.} The primary calibration uses $\n\le\resCalibNmax$
 ($\n\q\le\resCalibNQ$ on four cores); the CPU use of the generator and the OS is
-not measured, so the headroom is assumed. Beyond $\n=\resCalibNmax$ predictions
-are model-based.
+not recorded in the raw data, so the headroom is assumed. Beyond $\n=\resCalibNmax$
+predictions are model-based.

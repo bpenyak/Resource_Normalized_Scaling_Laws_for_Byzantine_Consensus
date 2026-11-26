@@ -18,11 +18,14 @@ $\thr\in(\pf,\pd)$; detection succeeds when at least one member of~$B$ is
 flagged.
 \end{Def}
 
-\begin{Assumption}[Exchangeable correlation]
+\begin{Assumption}[Failure dependence]
 \label{as:rho}
-Failure indicators in~$B$ are exchangeable with pairwise correlation
-$\rho\in[0,1)$; the effective sample size of their mean is reduced by the design
-effect $1+(\kf-1)\rho$ in the sense of Kish~\cite{kish1965}.
+Let $X_{ij}$ indicate that validator $i\in B$ fails round~$j$. The $X_{ij}$ are
+independent across rounds; across validators they are exchangeable with pairwise
+correlation $\rho\in[0,1)$, and $\rho=0$ is taken to mean full independence
+(zero correlation alone would not suffice). The effective sample size of their
+mean is reduced by the design effect $1+(\kf-1)\rho$ in the sense of
+Kish~\cite{kish1965}.
 \end{Assumption}
 
 \subsection{Prediction intervals and detection bound}
@@ -102,15 +105,16 @@ h(\n)\eqdef\log(\kappaScale\,\Tzero\,\gfun(\cc^{\star})/\Dpk)
 \end{equation}
 On the model-based extrapolation range ($\n\ge\resCalibNmax$) the fitted
 covariance makes $\hat{V}$ nondecreasing in $\log\n$, so with
-$\beta>0$ the map $h$ is strictly decreasing there; on the measured grid we
-evaluate~$h$ directly.
+$\beta>0$ the map $h$ is strictly decreasing there; for the integers
+$4\le\n\le200$ we also checked numerically that $h$ decreases.
 
 \begin{Proposition}[Feasibility window]
 \label{prop:window}
-Whenever $h$ is strictly decreasing and the approximate detection cut
-\eqref{eq:nmin} is used, the feasible set is
-$\{\n:\nmin\le\n\le\nmax\}$ with $\nmin$ from~\eqref{eq:nmin} and
-$\nmax=\lfloor\sup\{\n:h(\n)\ge0\}\rfloor$. If nonempty and $\Cost$ is
+Suppose $h$ has a single crossing on the integers $\n\ge4$: $h(\n)\ge0$ implies
+$h(\n')\ge0$ for $4\le\n'<\n$ (e.g.\ $h$ strictly decreasing), and the
+approximate detection cut \eqref{eq:nmin} is used. Then the feasible set is
+$\{\n\in\mathbb{N}:\nmin\le\n\le\nmax\}$ with $\nmin$ from~\eqref{eq:nmin} and
+$\nmax=\max\{\n\ge4:h(\n)\ge0\}$. If it is nonempty and $\Cost$ is
 nondecreasing then $\nopt=\nmin$.
 \end{Proposition}
 
@@ -126,8 +130,7 @@ stated constraints: the architecture must change, not merely the provisioning.
 \end{Corollary}
 
 Protocol-efficient sizes are $\n=3f+1$; a procurement decision intersects the
-window with $\{3f+1\}$. The
-window is the intersection of two monotone constraints
-\cite{charnes1959,nemirovski2007}. Within the proposed methodology it converts
-a calibrated model into a reproducible sizing workflow for the evaluated
-deployment class.
+window with $\{3f+1\}$. Proposition~\ref{prop:window} is the intersection of two
+monotone constraints \cite{charnes1959,nemirovski2007}, an elementary result; with
+the heuristic~\eqref{eq:pmiss} the scheme is conditional and the window is not
+a reliability guarantee.

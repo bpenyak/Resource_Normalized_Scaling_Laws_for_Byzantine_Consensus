@@ -170,12 +170,41 @@ def fit_saturation(df: pd.DataFrame, log_T0: float, gamma: float,
         delta_aic = float(n_obs * math.log(rss_pow / rss_full) - 4.0)
         mean_by_c = {str(int(k)): float(v) for k, v in
                      sweep.groupby("c")["tps_norm"].mean().items()}
+
+        # Pairs bootstrap over runs for the weakly identified roll-off.
+        rng = np.random.default_rng(20260102)
+        peaks, thetas, ok = [], [], 0
+        for _ in range(1000):
+            idx = rng.integers(0, n_obs, n_obs)
+            cb, nb, yb = c[idx], n[idx], y[idx]
+            if len(np.unique(cb)) < 4:
+                continue
+
+            def model_b(_x, c_sat, theta):
+                return (np.exp(log_T0) * cb ** gamma
+                        / (1.0 + (cb / c_sat) ** theta) * nb ** (-beta))
+            try:
+                pb, _ = curve_fit(model_b, np.zeros_like(yb), yb, p0=list(popt),
+                                  bounds=([1e-3, gamma + 1e-3], [1e6, 50.0]),
+                                  maxfev=5000)
+            except Exception:  # noqa: BLE001
+                continue
+            ok += 1
+            thetas.append(float(pb[1]))
+            peaks.append(float(pb[0] * (gamma / (pb[1] - gamma)) ** (1 / pb[1])))
+        boot = {}
+        if ok >= 100:
+            boot = {"sat_boot_ok": ok,
+                    "sat_boot_c_peak_ci95": [float(np.percentile(peaks, 2.5)),
+                                             float(np.percentile(peaks, 97.5))],
+                    "sat_boot_theta_ci95": [float(np.percentile(thetas, 2.5)),
+                                            float(np.percentile(thetas, 97.5))]}
         return {"c_sat": float(popt[0]), "theta": float(popt[1]),
                 "se_c_sat": float(se[0]), "se_theta": float(se[1]),
                 "corr_c_sat_theta": float(pcov[0, 1] / (se[0] * se[1])),
                 "sat_n_obs": int(n_obs),
                 "sat_delta_aic": delta_aic,
-                "sat_mean_tps_by_c": mean_by_c}
+                "sat_mean_tps_by_c": mean_by_c, **boot}
     except Exception as exc:  # noqa: BLE001
         return {"c_sat": float("nan"), "theta": float("nan"),
                 "se_c_sat": float("nan"), "se_theta": float("nan"),

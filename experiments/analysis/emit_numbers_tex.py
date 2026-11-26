@@ -110,6 +110,12 @@ def main() -> int:
     _g, _th, _cs = fit.get("gamma"), fit.get("theta"), fit.get("c_sat")
     e.num("resCpeak", None if None in (_g, _th, _cs) or _th <= _g
           else _cs * (_g / (_th - _g)) ** (1.0 / _th), "{:.0f}", todo="c peak")
+    _pk = fit.get("sat_boot_c_peak_ci95") or [None, None]
+    _tk = fit.get("sat_boot_theta_ci95") or [None, None]
+    e.num("resCpeakLo", _pk[0], "{:.0f}", todo="c peak CI low")
+    e.num("resCpeakHi", _pk[1], "{:.0f}", todo="c peak CI high")
+    e.num("resThetaLo", _tk[0], "{:.1f}", todo="theta CI low")
+    e.num("resThetaHi", _tk[1], "{:.1f}", todo="theta CI high")
     _mc = fit.get("sat_mean_tps_by_c") or {}
     e.num("resTpsCthirtytwo", _mc.get("32"), "{:.0f}", todo="TPS c=32")
     e.num("resTpsCsixtyfour", _mc.get("64"), "{:.0f}", todo="TPS c=64")
@@ -194,6 +200,32 @@ def main() -> int:
     e.num("resTpsQlowNfour", x2_tps(0.20, 4), "{:.1f}", todo="TPS(q=.20,n=4)")
     e.num("resTpsQmidNfour", x2_tps(0.25, 4), "{:.1f}", todo="TPS(q=.25,n=4)")
     e.num("resTpsQhighNfour", x2_tps(0.33, 4), "{:.1f}", todo="TPS(q=.33,n=4)")
+
+    def x2_norm_ratio(n: int):
+        a, b = x2_tps(0.25, n), x2_tps(0.33, n)
+        return None if not a or not b else (b / 0.33) / (a / 0.25)
+
+    for n, tag in ((4, "Four"), (7, "Seven"), (13, "Thirteen")):
+        e.num(f"resQRatioN{tag}", x2_norm_ratio(n), "{:.1f}",
+              todo=f"TPS/q ratio (q .33 vs .25), n={n}")
+    if not ds.empty:
+        x2c = ds[(ds["experiment"] == "X2") & (ds["loss_pct"] == 0)
+                 & (ds["rtt_ms"] == 0)].groupby(["n", "quota"]).size()
+        e.num("resXtwoRepsMin", int(x2c.min()), "{:.0f}", todo="X2 min reps")
+        e.num("resXtwoRepsMax", int(x2c.max()), "{:.0f}", todo="X2 max reps")
+    else:
+        e.num("resXtwoRepsMin", None, todo="X2 min reps")
+        e.num("resXtwoRepsMax", None, todo="X2 max reps")
+
+    def se_at(q: str):
+        for key, val in by_q.items():
+            if abs(float(key) - float(q)) < 1e-9:
+                return val.get("se")
+        return None
+
+    e.num("resBetaQlowSE", se_at("0.20"), "{:.2f}", todo="se beta(q=0.20)")
+    e.num("resBetaQmidSE", se_at("0.25"), "{:.2f}", todo="se beta(q=0.25)")
+    e.num("resBetaQhighSE", se_at("0.33"), "{:.2f}", todo="se beta(q=0.33)")
     clean_ds = ds if ds.empty else ds[(ds["loss_pct"] == 0) & (ds["rtt_ms"] == 0)]
     top = None if clean_ds.empty else clean_ds.loc[clean_ds["tps"].idxmax()]
     e.num("resTpsMaxMeasured", None if top is None else float(top["tps"]),

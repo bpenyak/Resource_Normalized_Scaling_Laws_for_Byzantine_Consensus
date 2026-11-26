@@ -32,12 +32,14 @@ bi-factor model with zero-mean noise,
 $\ahat_{m}\xrightarrow{\Prob}\gamma\lambda-\beta$ along a concurrency path
 (Proposition~\ref{prop:identifiability}) --- the standard \mbox{omitted-variable}
 bias~\cite{wooldridge2010}, used to interpret measured single-factor
-exponents and to show why an \RNM{} factorial design ($\lambda=0$) matters. We
-also formulate chance-constrained sizing with feasible set $[\nmin,\nmax]$
-(Proposition~\ref{prop:window}) and calibrate the workflow on public Besu/QBFT
-commodity CI (Sections~\ref{sec:exp}--\ref{sec:case}). The
-throughput--detection trade-off is formulated but not demonstrated: the
-measured detector is near chance, the detection constraint cannot be evaluated
-with it, and the window is set by throughput alone, so the informative output
-is a hardware scale-up~$\kappaScale$ rather than a nontrivial validator range
-(Section~\ref{sec:detection}). Coefficients are deployment-specific.
+exponents and to show why an \RNM{} factorial design ($\lambda=0$) matters. Three
+results should be kept apart: a two-constraint sizing scheme with feasible set
+$[\nmin,\nmax]$ (Proposition~\ref{prop:window}), conditional on a heuristic
+detection cut; a calibration workflow for the hardware scale-up~$\kappaScale$ on
+public Besu/QBFT commodity CI (Sections~\ref{sec:exp}--\ref{sec:case}), the main
+applied contribution; and an $\n=4$ worked example, which is not a validated
+optimum. The throughput--detection trade-off is formulated but not demonstrated:
+the measured detector is near chance, so the detection constraint cannot be
+evaluated and the informative output is~$\kappaScale$, not a nontrivial
+validator range (Section~\ref{sec:detection}). Coefficients are
+deployment-specific.

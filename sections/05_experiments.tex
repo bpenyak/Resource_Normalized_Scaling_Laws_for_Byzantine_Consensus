@@ -40,7 +40,9 @@ $\resBetaSmallN$. Across these regions $\kappaScale$ ranges from $\resKappaFull$
 by construction. The
 roll-off $(\csat,\theta)=(\resCsat\pm\resCsatSE,\,\resTheta\pm\resThetaSE)$ is
 fitted on $\resSatRuns$ runs at $\n=7$, $\cc\in\{1,\dots,64\}$; the estimates are
-correlated ($\hat\rho=\resCsatThetaCorr$) and the gain over a pure power law is
+correlated ($\hat\rho=\resCsatThetaCorr$), bootstrap 95\,\% intervals are
+$\cc_{\mathrm{peak}}\in[\resCpeakLo,\resCpeakHi]$ and
+$\theta\in[\resThetaLo,\resThetaHi]$, and the gain over a pure power law is
 modest ($\Delta\mathrm{AIC}=\resSatDeltaAIC$). Observed throughput is flat at
 $\cc=32,64$ ($\resTpsCthirtytwo$, $\resTpsCsixtyfour$~TPS), not decaying, so the
 roll-off is weakly identified and unsupported beyond $\cc=64$; sizing at
@@ -86,14 +88,17 @@ calibration limit $\n=\resCalibNmax$}
 \end{figure}
 
 \emph{X2 --- quota regime.}
-X2 measures $\n\in\{4,7,13\}$ at $\cc=16$. The partial $F$-test for
+X2 measures $\n\in\{4,7,13\}$ at $\cc=16$ with $\resXtwoRepsMin$--$\resXtwoRepsMax$
+runs per cell. The partial $F$-test for
 quota\,$\times\log\n$ interaction rejects a common slope ($p=\resQinvP$):
-$\beta$ is $\resBetaQlow$ and $\resBetaQmid$ at $\q=0.20,0.25$ but
-$\resBetaQhigh$ at $\q=0.33$. In the $\q=0.33$ cells, throughput at $\n=4$ no
-longer grows with the quota ($\resTpsQlowNfour$, $\resTpsQmidNfour$,
-$\resTpsQhighNfour$~TPS), suggesting a non-CPU ceiling that breaks
-Assumption~\ref{as:separable}, and at $\n=13$ the aggregate cap of $\approx4.3$
-cores exceeds the host, outside Definition~\ref{def:rnm}. \RNM{} thus
+$\beta=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
+$\resBetaQhigh\pm\resBetaQhighSE$ at $\q=0.20,0.25,0.33$. Normalized
+throughput $\TPS/\q$ is not constant in~$\q$ either: from $\q=0.25$ to $0.33$ it
+changes by factors $\resQRatioNFour$, $\resQRatioNSeven$, $\resQRatioNThirteen$ at
+$\n=4,7,13$ (at $\n=4$ throughput stays at $\approx\resTpsQhighNfour$~TPS, a
+possible non-CPU ceiling), so Assumption~\ref{as:separable} fails in both
+directions, and at $\n=13$ the aggregate cap of $\approx4.3$ cores exceeds the
+host, outside Definition~\ref{def:rnm}. \RNM{} thus
 stabilizes $\beta$ at a fixed quota but does not make it quota-free;
 coefficients are reported at $\q=0.25$.
 

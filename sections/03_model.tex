@@ -34,8 +34,10 @@ constant~$C$ independent of~$(\n,\cc)$.
 Let $s_x$ be the standard deviation of $\log\n$ over the design. For a power-law
 factor $\Phi\propto\n^{-\beta}$, the OLS slope of $\log\TPSn$ on $\log\n$ at
 fixed concurrency shifts with the quota by at most $2C\q/s_x$
-(Cauchy--Schwarz); it is exactly quota-free only if $r$ does not depend
-on~$\n$, which the bound $|r|\le C\q$ does not imply. Quota invariance is thus
+(Cauchy--Schwarz). The slope is unchanged by quota-dependent deviations whose
+log-residual is orthogonal to $\log\n$; independence of $r$ from~$\n$ is
+sufficient for this but not necessary, and the bound $|r|\le C\q$ implies
+neither. Quota invariance is thus
 a testable property, not a consequence. Section~\ref{sec:exp} tests it across
 $\q\in\{0.20,0.25,0.33\}$ and rejects it: \RNM{} stabilizes
 $\beta$ at a fixed quota rather than making it quota-free. The calibrated model
@@ -57,8 +59,9 @@ $\log\TPSn=\log\Tzero+\gamma\log\cc-\beta\log\n$.
 
 The form separates concurrency from validator-count scaling. Since $\theta>\gamma$,
 $\gfun$ rises as $\cc^{\gamma}$, peaks near $\cc\approx\resCpeak$ and tends to $0$
-as $\cc\to\infty$: it is a congestion roll-off, not a saturation asymptote, and
-is meaningful only within the measured sweep $\cc\le64$. The single-factor model
+as $\cc\to\infty$: a congestion roll-off, not a saturation asymptote. Only
+$\cc\le64$ is empirically supported; the limit is a property of the function,
+not of the system. The single-factor model
 is the case $\gfun\equiv1$ ($\gamma=0$, $\csat\to\infty$).
 We estimate $(\Tzero,\gamma,\beta)$ by OLS on the unsaturated sweep, so inside
 that grid the fitted law is $\Tzero\cc^{\gamma}\n^{-\beta}$ and any curvature is
@@ -101,7 +104,8 @@ probability by Chebyshev's inequality.
 \end{Proof}
 
 Here $m\to\infty$ means more replicated runs over the measured design, not a
-wider range of~$\n$. Only a factorial design ($\lambda=0$) makes the
+wider range of~$\n$; independence idealizes CI runs, which share host
+effects. Only a factorial design ($\lambda=0$) makes the
 single-factor slope a consistent estimate of~$-\beta$.
 
 \begin{Corollary}[Non-transferability of single-factor exponents]

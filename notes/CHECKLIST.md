@@ -21,8 +21,8 @@
 
 ## R. Джерела
 
-- [x] R1. ≥ 25 джерел (29 `\bibitem`)
-- [x] R2. Кожен `\bibitem` цитований ≥1 раз (29/29)
+- [x] R1. ≥ 25 джерел (27 `\bibitem`)
+- [x] R2. Кожен `\bibitem` цитований ≥1 раз (27/27)
 - [x] R3. Кожен запис має `\url{...}` (DOI та/або відкритий PDF/arXiv/hdl); перевірено GET
       для відкритих URL; ACM/IEEE DOI лишаються канонічними `https://doi.org/...`
 - [x] R4. У списку літератури немає `Vol.x, No.x` шаблонів. Колонтитул `MMC.sty`
@@ -103,3 +103,4 @@
 - [x] A3. `\received{29 July 2026}`
 - [x] A4. Афіліація LPNU + email
 - [x] A5. Conflict / Funding / Data / Contributions заповнені
+
