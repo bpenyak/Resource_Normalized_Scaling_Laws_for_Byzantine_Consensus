@@ -108,6 +108,18 @@ def main() -> int:
     e.num("resSatDeltaAIC", fit.get("sat_delta_aic"), "{:.1f}",
           todo="dAIC roll-off")
     _g, _th, _cs = fit.get("gamma"), fit.get("theta"), fit.get("c_sat")
+    # Vertex (in n) of the predictive variance V(n) = u'Cu + sigma^2, a convex
+    # quadratic in log n for u = (1, log c, -log n), at the operating c.
+    _cov = fit.get("cov")
+    _co = sizing.get("concurrency")
+    if _cov and _co:
+        _x = math.log(float(_co))
+        _b = -2.0 * (_cov[0][2] + _x * _cov[1][2])
+        _cq = _cov[2][2]
+        e.num("resVertexN", math.exp(-_b / (2.0 * _cq)) if _cq > 0 else None,
+              "{:.1f}", todo="V-hat vertex in n")
+    else:
+        e.num("resVertexN", None, todo="V-hat vertex in n")
     e.num("resCpeak", None if None in (_g, _th, _cs) or _th <= _g
           else _cs * (_g / (_th - _g)) ** (1.0 / _th), "{:.0f}", todo="c peak")
     _pk = fit.get("sat_boot_c_peak_ci95") or [None, None]

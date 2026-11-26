@@ -70,14 +70,14 @@ found by scanning~$\n$.
 
 \paragraph{Measured detector.}
 Equation~\eqref{eq:nmin} needs per-round failure probabilities, which X5 does
-not measure. It measures the flag rates of a classifier at one operating point
+not measure; it measures classifier flag rates at one operating point
 (participation threshold~$\resDetectorThr$, Youden-optimal):
 $\TPR=\resTpr$ for faulty and $\FPR=\resFpr$ for honest validators
-($J=\TPR-\FPR=\resYouden$, AUC$\,=\,\resAuc$, 95\,\% bootstrap interval
+($J=\resYouden$, AUC$\,=\,\resAuc$, 95\,\% bootstrap interval
 $[\resAucLo,\resAucHi]$ over runs). A flag is almost as likely on an
 honest validator as on a faulty one, and these rates are not $\pd,\pf$, so no
-$\nmin$ is derived from X5: the detection constraint cannot be evaluated and is
-relaxed (not enforced). Reported windows use $\nmin=\resNminCase$ ($3f+1$ with
+$\nmin$ is derived: the detection constraint is relaxed (not enforced). Reported
+windows use $\nmin=\resNminCase$ ($3f+1$ with
 $f=1$) and are set by throughput alone. The two-constraint program needs a
 detector with calibrated per-round parameters and $J$ bounded away from zero;
 its trade-off is not demonstrated here.
@@ -103,10 +103,11 @@ h(\n)\eqdef\log(\kappaScale\,\Tzero\,\gfun(\cc^{\star})/\Dpk)
 -\beta\log\n-\zq_{1-\epsp}\hat{V}^{1/2}(\n,\cc^{\star})\ge0.
 \label{eq:h}
 \end{equation}
-On the model-based extrapolation range ($\n\ge\resCalibNmax$) the fitted
-covariance makes $\hat{V}$ nondecreasing in $\log\n$, so with
-$\beta>0$ the map $h$ is strictly decreasing there; for the integers
-$4\le\n\le200$ we also checked numerically that $h$ decreases.
+On the extrapolation range the predictive variance $\hat V$ is a convex quadratic
+in $\log\n$ with vertex at $\n\approx\resVertexN$, hence nondecreasing for
+$\n\ge7$; with $\beta>0$ this makes $h$ strictly decreasing for $\n\ge7$
+(analytically). For $4\le\n\le7$ monotonicity is only checked numerically on the
+integers.
 
 \begin{Proposition}[Feasibility window]
 \label{prop:window}

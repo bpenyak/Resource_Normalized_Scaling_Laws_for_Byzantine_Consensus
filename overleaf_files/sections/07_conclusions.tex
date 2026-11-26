@@ -5,9 +5,9 @@
 Under the unsaturated bi-factor model with the stated noise and path
 conditions, the single-factor OLS exponent satisfies
 $\ahat_{m}\xrightarrow{\Prob}\gamma\lambda-\beta$
-(Proposition~\ref{prop:identifiability}), an \mbox{omitted-variable} bias;
-opposing monotone constraints yield a closed integer feasibility window
-(Proposition~\ref{prop:window}).
+(Proposition~\ref{prop:identifiability}), an \mbox{omitted-variable} bias; the
+feasibility window (Proposition~\ref{prop:window}) is conditional on a heuristic
+detection cut, not a reliability guarantee.
 
 \paragraph{Experimentally supported observations.}
 Under \RNM{} on four-core commodity CI, $\beta=\resBeta\pm\resBetaSE$ and
@@ -16,28 +16,22 @@ stable at a fixed quota but quota-dependent, and path re-sampling is consistent
 with $\gamma\lambda-\beta$ with low power. The detector is near chance, so the
 window is throughput-only and degenerate. Doubled demand
 or WAN $\beta$ requires $\kappaScale=\resKappaDoubled$ or $\approx\resKappaWan$
-instead of $\resKappa$ ($\approx\resKappaQuotaRatio$ times the calibrated quota);
-these scenario estimates rest on untested linearity in the quota. We contribute a
-reproducible calibration and capacity-planning methodology; the
-throughput--detection trade-off is formulated but not demonstrated. Results are
-deployment-specific.
+instead of $\resKappa$ ($\approx\resKappaQuotaRatio$ times the calibrated quota):
+conditional scenarios assuming linearity in the quota, which X2 does not
+support. The main contribution is a reproducible measurement and
+calibration methodology; capacity planning is a formulation with a worked
+example, and the throughput--detection trade-off is not demonstrated.
 
-\subsection*{Conflict of interest}
-The authors declare no conflict of interest.
-
-\subsection*{Funding}
-The research was conducted without financial support.
-
-\subsection*{Data availability}
-Workflow definition, generators, fault-injection and analysis code, and raw
-artefacts are available at
+\subsection*{Declarations}
+\textbf{Conflict of interest.} The authors declare no conflict of interest.
+\textbf{Funding.} The research was conducted without financial support.
+\textbf{Data availability.} Workflow definition, generators, fault-injection and
+analysis code, and raw artefacts are available at
 \url{https://github.com/bpenyak/Resource_Normalized_Scaling_Laws_for_Byzantine_Consensus}.
-
-\subsection*{Use of artificial intelligence}
-AI-assisted tools were used for language editing and typesetting. All
-scientific results, proofs, design and analysis were produced by the authors.
-
-\subsection*{Contributions of authors}
+\textbf{Use of artificial intelligence.} AI-assisted tools were used for language
+editing and typesetting. All scientific results, proofs, design and analysis were
+produced by the authors.
+\textbf{Contributions of authors.}
 \textbf{Peniak B.\,O.}: conceptualization, methodology, formal analysis,
 software, investigation, data curation, writing --- original draft,
 visualization.

@@ -30,10 +30,9 @@ measured) and $\cc\in\{1,2,4,8,16\}$. It gives
 $\beta=\resBeta\pm\resBetaSE$ and $\gamma=\resGamma\pm\resGammaSE$
 ($R^{2}=\resRsq$, $\hat\sigma=\resSigmaRes$, $\Tzero=\resTzero$). Adding $\n=13,16$, where $\n\q$
 reaches the host's four cores, raises $\beta$ to $\resBetaFull\pm\resBetaFullSE$
-($\resBetaGapFull$ standard errors above the primary; locally
-$\approx\resBetaLocalA$, $\resBetaLocalB$, $\resBetaLocalC$ for $\n=4$--$7$,
-$7$--$13$, $13$--$16$), which we attribute to host contention outside
-the protocol's validity region; a refit on $\n\le\resSmallNmax$ gives
+($\resBetaGapFull$ standard errors above the primary), which we attribute to host
+contention outside the protocol's validity region; a refit on
+$\n\le\resSmallNmax$ gives
 $\resBetaSmallN$. Across these regions $\kappaScale$ ranges from $\resKappaFull$
 (all counts) through $\resKappa$ (primary) to $\resKappaSmallN$
 ($\n\le\resSmallNmax$); the window $[\resNminCase,\resNmaxCase]$ holds under each
@@ -43,7 +42,9 @@ fitted on $\resSatRuns$ runs at $\n=7$, $\cc\in\{1,\dots,64\}$; the estimates ar
 correlated ($\hat\rho=\resCsatThetaCorr$), bootstrap 95\,\% intervals are
 $\cc_{\mathrm{peak}}\in[\resCpeakLo,\resCpeakHi]$ and
 $\theta\in[\resThetaLo,\resThetaHi]$, and the gain over a pure power law is
-modest ($\Delta\mathrm{AIC}=\resSatDeltaAIC$). Observed throughput is flat at
+modest ($\Delta\mathrm{AIC}=N\ln(\mathrm{RSS}_{\mathrm{power}}/\mathrm{RSS}_{\mathrm{roll\text{-}off}})-4
+=\resSatDeltaAIC$ for $N=\resSatRuns$, RSS on the throughput scale, two extra
+parameters; positive favours the roll-off model, weakly). Observed throughput is flat at
 $\cc=32,64$ ($\resTpsCthirtytwo$, $\resTpsCsixtyfour$~TPS), not decaying, so the
 roll-off is weakly identified and unsupported beyond $\cc=64$; sizing at
 $\cc=\resCstar$ does not depend on it.
@@ -127,7 +128,8 @@ error $\approx6$ points) and validates the interval
 procedure, not the headline $\beta$.
 Out-of-sample log-RMSE for linear / single-factor / USL~\cite{gunther2007} /
 bi-factor predictors is $\resRmseLinear$, $\resRmseSingle$, $\resRmseUsl$,
-$\resRmseOurs$; single-factor is slightly better here only because all
-held-out runs share $\cc=16$. Relative sizing costs: $\resCostLinear$,
-$\resCostSingle$, $\resCostUsl$, $\resCostOurs$, scored by the fitted
-bi-factor model itself and thus favourable to it by construction.
+$\resRmseOurs$; single-factor is slightly better, and since all held-out runs
+share $\cc=16$ the test cannot reward the second factor: the data show no
+predictive advantage of the bi-factor form. Relative sizing costs
+($\resCostLinear$, $\resCostSingle$, $\resCostUsl$, $\resCostOurs$) are scored by
+the fitted model itself and favour it by construction.

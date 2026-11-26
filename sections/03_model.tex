@@ -1,11 +1,12 @@
 \section{Resource-normalized measurement and the bi-factor law}
 \label{sec:model}
 
-\subsection{Resource-normalized measurement as an isolation tool}
+\subsection{Resource-normalized measurement as a controlled-quota protocol}
 
 If $\n$ validators share a host of $Q$ cores, each receives on average $Q/\n$
 cores, so measured throughput mixes algorithmic cost with a shrinking compute
-budget. \RNM{} is designed to isolate those effects under controlled quotas.
+budget. \RNM{} fixes the per-validator CPU quota to separate those effects, but
+it does not prove isolation of compute resources.
 
 \begin{Def}[Resource-normalized measurement]
 \label{def:rnm}
@@ -18,7 +19,7 @@ throughputs fitted below are normalized.
 
 A CFS quota is an upper bound on CPU time, not a guaranteed allocation, and
 consumed CPU is not verified here; \RNM{} is therefore a controlled-cap
-protocol, and what it isolates is a hypothesis tested below. With $Q=4$ and
+protocol, and what it controls is a hypothesis tested below. With $Q=4$ and
 $Q_{0}=1$ it is applied for $\n\le\resCalibNmax$ ($\n\q\le\resCalibNQ$); larger
 $\n$ form a saturation study.
 
