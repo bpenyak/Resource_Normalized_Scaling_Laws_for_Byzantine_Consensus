@@ -55,8 +55,11 @@ In the unsaturated regime $\cc\ll\csat$ this is log-linear:
 $\log\TPSn=\log\Tzero+\gamma\log\cc-\beta\log\n$.
 \end{Def}
 
-The form separates concurrency from validator-count scaling, saturates at large
-$\cc$, and contains the classical single-factor fit as the case $\gamma=0$.
+The form separates concurrency from validator-count scaling. Since $\theta>\gamma$,
+$\gfun$ rises as $\cc^{\gamma}$, peaks near $\cc\approx\resCpeak$ and tends to $0$
+as $\cc\to\infty$: it is a congestion roll-off, not a saturation asymptote, and
+is meaningful only within the measured sweep $\cc\le64$. The single-factor model
+is the case $\gfun\equiv1$ ($\gamma=0$, $\csat\to\infty$).
 We estimate $(\Tzero,\gamma,\beta)$ by OLS on the unsaturated sweep, so inside
 that grid the fitted law is $\Tzero\cc^{\gamma}\n^{-\beta}$ and any curvature is
 absorbed in $\gamma$; $(\csat,\theta)$ come from a separate nonlinear fit on the

@@ -34,10 +34,8 @@ $[\resNminCase,\resNmaxCase]$ with $\nopt=\resNoptCase$
 by construction: $\kappaScale$ is the smallest scale admitting $\n=4$, so
 $h(4)=0$ and, with $\beta>0$, $\nmax=4$; the informative output is
 $\kappaScale$, and no nontrivial window is demonstrated. The operating
-concurrency $\cc^{\star}=\resCstar$ is the largest calibrated level and the grid
-maximum of the fitted $\gfun$ (also $\cc=\resArgmaxC$), so no extrapolation in
-$\cc$ is needed. Across calibration regions (Section~\ref{sec:exp}) $\kappaScale$
-ranges from $\resKappaFull$ to $\resKappaSmallN$.
+concurrency $\cc^{\star}=\resCstar$ is the largest calibrated level, so no
+extrapolation in $\cc$ is needed.
 
 \paragraph{Scenarios B and C (fixed hardware class).}
 Hold $\kappaScale=\resKappa$. Doubling $\Dpk$ gives $h(4)=-\log2<0$; raising
@@ -45,13 +43,9 @@ $\beta$ by the within-X4 WAN increment $\Delta\beta=\resDeltaBetaRtt$ lowers
 $h(4)$ by $\Delta\beta\log4$. Both windows are empty
 (Corollary~\ref{cor:infeasible}), and adding validators cannot help because
 predicted throughput falls with~$\n$; the content is the required scale-up,
-$\kappaScale=\resKappaDoubled$ and $\approx\resKappaWan$, respectively.
-
-\paragraph{Implications.}
-A fitted $(\beta,\gamma)$ is Besu/QBFT- and deployment-specific; the \RNM{}
-protocol and workflow transfer via recalibration, and benchmarks should report
-$\lambda$, quota and RTT class (Corollary~\ref{cor:sign}); binding blockchain
-elections stay out of scope \cite{springall2014,specter2020,park2021}.
+$\kappaScale=\resKappaDoubled$ and $\approx\resKappaWan$, respectively. A fitted
+$(\beta,\gamma)$ is Besu/QBFT- and deployment-specific; the \RNM{} protocol and
+workflow transfer via recalibration.
 
 \subsection{Limitations}
 \label{sec:limitations}
@@ -62,7 +56,6 @@ not exercised; demonstrating the throughput--detection trade-off needs a
 detector with $J$ bounded away from zero and calibrated per-round parameters.
 
 \emph{Infrastructure.} The primary calibration uses $\n\le\resCalibNmax$
-($\n\q\le\resCalibNQ$ on four cores); the generator's and the OS's CPU
-consumption is not measured, so the headroom is assumed. At $\n=\resNmaxMeasured$
-the aggregate cap equals the four host cores, and beyond $\n=\resCalibNmax$
-predictions are model-based.
+($\n\q\le\resCalibNQ$ on four cores); the CPU use of the generator and the OS is
+not measured, so the headroom is assumed. Beyond $\n=\resCalibNmax$ predictions
+are model-based.

@@ -161,8 +161,21 @@ def fit_saturation(df: pd.DataFrame, log_T0: float, gamma: float,
                                bounds=([1e-3, gamma + 1e-3], [1e6, 50.0]),
                                maxfev=20000)
         se = np.sqrt(np.diag(pcov))
+        # Diagnostics for the weakly identified roll-off: parameter
+        # correlation and AIC gain over the same model without roll-off.
+        rss_full = float(((y - model(None, *popt)) ** 2).sum())
+        rss_pow = float(((y - np.exp(log_T0) * c ** gamma * n ** (-beta)) ** 2)
+                        .sum())
+        n_obs = len(y)
+        delta_aic = float(n_obs * math.log(rss_pow / rss_full) - 4.0)
+        mean_by_c = {str(int(k)): float(v) for k, v in
+                     sweep.groupby("c")["tps_norm"].mean().items()}
         return {"c_sat": float(popt[0]), "theta": float(popt[1]),
-                "se_c_sat": float(se[0]), "se_theta": float(se[1])}
+                "se_c_sat": float(se[0]), "se_theta": float(se[1]),
+                "corr_c_sat_theta": float(pcov[0, 1] / (se[0] * se[1])),
+                "sat_n_obs": int(n_obs),
+                "sat_delta_aic": delta_aic,
+                "sat_mean_tps_by_c": mean_by_c}
     except Exception as exc:  # noqa: BLE001
         return {"c_sat": float("nan"), "theta": float("nan"),
                 "se_c_sat": float("nan"), "se_theta": float("nan"),

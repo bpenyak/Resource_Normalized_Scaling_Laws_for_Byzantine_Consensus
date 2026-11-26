@@ -51,8 +51,8 @@ public CI, calibrated where the aggregate CPU cap leaves host headroom
 quota-dependent; the measured detector is near chance (AUC$\,=\,\resAuc$), so
 the detection constraint cannot be evaluated and is relaxed. The window is
 degenerate, and the informative output is a hardware scale-up estimate that
-extrapolates far beyond the calibrated quota. Coefficients are
-deployment-specific.
+extrapolates $\approx\resKappaQuotaRatio$ times beyond the calibrated quota.
+Coefficients are deployment-specific.
 %
 \keywords{Byzantine fault tolerance, consensus, scaling law, capacity planning,
 chance-constrained optimization, e-governance}

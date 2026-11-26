@@ -99,7 +99,20 @@ def main() -> int:
     e.num("resGamma", fit.get("gamma"), todo="gamma")
     e.num("resGammaSE", fit.get("se_gamma"), todo="se(gamma)")
     e.num("resCsat", fit.get("c_sat"), "{:.1f}", todo="c*")
+    e.num("resCsatSE", fit.get("se_c_sat"), "{:.1f}", todo="se(c*)")
     e.num("resTheta", fit.get("theta"), todo="theta")
+    e.num("resThetaSE", fit.get("se_theta"), "{:.2f}", todo="se(theta)")
+    e.num("resCsatThetaCorr", fit.get("corr_c_sat_theta"), "{:.2f}",
+          todo="corr(c*,theta)")
+    e.num("resSatRuns", fit.get("sat_n_obs"), "{:.0f}", todo="sat runs")
+    e.num("resSatDeltaAIC", fit.get("sat_delta_aic"), "{:.1f}",
+          todo="dAIC roll-off")
+    _g, _th, _cs = fit.get("gamma"), fit.get("theta"), fit.get("c_sat")
+    e.num("resCpeak", None if None in (_g, _th, _cs) or _th <= _g
+          else _cs * (_g / (_th - _g)) ** (1.0 / _th), "{:.0f}", todo="c peak")
+    _mc = fit.get("sat_mean_tps_by_c") or {}
+    e.num("resTpsCthirtytwo", _mc.get("32"), "{:.0f}", todo="TPS c=32")
+    e.num("resTpsCsixtyfour", _mc.get("64"), "{:.0f}", todo="TPS c=64")
     e.num("resTzero", fit.get("T0"), "{:.1f}", todo="T0")
     e.num("resRsq", fit.get("r2"), todo="R2")
     e.num("resSigmaRes", fit.get("sigma"), todo="sigma")

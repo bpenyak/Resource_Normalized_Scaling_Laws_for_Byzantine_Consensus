@@ -28,16 +28,23 @@ reference quota with $\n\in\{4,5,7,9,11\}$ ($\n\q\le\resCalibNQ$, leaving at
 least one of the four cores for the generator and OS; this headroom is not
 measured) and $\cc\in\{1,2,4,8,16\}$. It gives
 $\beta=\resBeta\pm\resBetaSE$ and $\gamma=\resGamma\pm\resGammaSE$
-($R^{2}=\resRsq$; Table~\ref{tab:results}). Adding $\n=13,16$, where $\n\q$
+($R^{2}=\resRsq$, $\hat\sigma=\resSigmaRes$, $\Tzero=\resTzero$). Adding $\n=13,16$, where $\n\q$
 reaches the host's four cores, raises $\beta$ to $\resBetaFull\pm\resBetaFullSE$
 ($\resBetaGapFull$ standard errors above the primary; locally
-$\approx\resBetaLocalA$, $\resBetaLocalB$, $\resBetaLocalC$ over $\n=4$--$7$,
-$7$--$13$, $13$--$16$ at $\cc=16$), which we attribute to host contention outside
+$\approx\resBetaLocalA$, $\resBetaLocalB$, $\resBetaLocalC$ for $\n=4$--$7$,
+$7$--$13$, $13$--$16$), which we attribute to host contention outside
 the protocol's validity region; a refit on $\n\le\resSmallNmax$ gives
-$\resBetaSmallN$ ($\resBetaGapSmallN$ standard errors from the primary). Across
-these calibration regions $\kappaScale$ ranges from $\resKappaFull$ (all counts)
-through $\resKappa$ (primary) to $\resKappaSmallN$ ($\n\le\resSmallNmax$); the
-window $[\resNminCase,\resNmaxCase]$ holds under each by construction.
+$\resBetaSmallN$. Across these regions $\kappaScale$ ranges from $\resKappaFull$
+(all counts) through $\resKappa$ (primary) to $\resKappaSmallN$
+($\n\le\resSmallNmax$); the window $[\resNminCase,\resNmaxCase]$ holds under each
+by construction. The
+roll-off $(\csat,\theta)=(\resCsat\pm\resCsatSE,\,\resTheta\pm\resThetaSE)$ is
+fitted on $\resSatRuns$ runs at $\n=7$, $\cc\in\{1,\dots,64\}$; the estimates are
+correlated ($\hat\rho=\resCsatThetaCorr$) and the gain over a pure power law is
+modest ($\Delta\mathrm{AIC}=\resSatDeltaAIC$). Observed throughput is flat at
+$\cc=32,64$ ($\resTpsCthirtytwo$, $\resTpsCsixtyfour$~TPS), not decaying, so the
+roll-off is weakly identified and unsupported beyond $\cc=64$; sizing at
+$\cc=\resCstar$ does not depend on it.
 
 \emph{X3b --- path check of Proposition~\ref{prop:identifiability}.}
 On the primary region, single-factor fits along $\lambda=0,1$ give
@@ -93,9 +100,10 @@ coefficients are reported at $\q=0.25$.
 \emph{X4 --- latency.}
 On its own grid ($\n\in\{7,13\}$, $\cc=16$, $\q=0.25$), X4 gives
 $\beta=\resBetaRttZero$ at $0$~ms and $\resBetaRttHigh$ at $200$~ms RTT
-($\Delta\beta=\resDeltaBetaRtt$). The baseline is a two-point slope from four
-runs, within $\resBetaRttGap$ standard errors of the primary fit; intermediate RTTs are
-non-monotone (Table~\ref{tab:results}), so X4 indicates the direction and rough
+($\Delta\beta=\resDeltaBetaRtt$; $\resBetaRttTwentyFive$, $\resBetaRttFifty$,
+$\resBetaRttHundred$ at $25$, $50$, $100$~ms). The baseline is a two-point slope
+from four runs, within $\resBetaRttGap$ standard errors of the primary fit;
+intermediate RTTs are non-monotone, so X4 indicates the direction and rough
 size of the WAN penalty, not a latency law.
 
 \emph{X5 --- detector.}
@@ -103,35 +111,6 @@ Over $\resDetRuns$ fault-injection runs the pooled ROC has
 AUC$\,=\,\resAuc$ (95\,\% bootstrap interval over runs
 $[\resAucLo,\resAucHi]$; Figure~\ref{fig:roc}), i.e.\ near chance; $\rho$ is not
 identifiable and is set to~$0$ (Section~\ref{sec:detection}).
-
-\begin{table}[!tb]
-\centering
-\caption{Calibrated parameters, quota check, and detector
-(evaluated deployment)}
-\label{tab:results}
-\scriptsize
-\begin{tabular}{lll}
-\headline
-Quantity & Estimate & Note \\
-\headline
-$\Tzero$; $\beta$; $\gamma$ &
-  $\resTzero$; $\resBeta\pm\resBetaSE$; $\resGamma\pm\resGammaSE$ &
-  bi-factor \\
-$\csat$, $\theta$; $\hat\sigma$ & $\resCsat$, $\resTheta$; $\resSigmaRes$ &
-  saturation / residual \\
-$\beta$ at $q=0.20,0.25,0.33$ &
-  $\resBetaQlow$, $\resBetaQmid$, $\resBetaQhigh$ &
-  X2, $p=\resQinvP$ \\
-$\beta$ at RTT $0,25,50,100,200$~ms &
-  $\resBetaRttZero$, $\resBetaRttTwentyFive$, $\resBetaRttFifty$,
-  $\resBetaRttHundred$, $\resBetaRttHigh$ &
-  X4, $\n\in\{7,13\}$ \\
-$\hat{\TPR}$, $\hat{\FPR}$ (flag rates); $J$; AUC &
-  $\resTpr$, $\resFpr$; $\resYouden$; $\resAuc$ &
-  X5, threshold $\resDetectorThr$ \\
-\headline
-\end{tabular}
-\end{table}
 
 \emph{X7/X8 --- coverage, comparison, and ablation.}
 A refit on the $\resCalibRuns$ fault-free runs with
