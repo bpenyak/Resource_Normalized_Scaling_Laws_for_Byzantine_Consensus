@@ -22,8 +22,8 @@ flagged.
 \label{as:rho}
 Let $X_{ij}$ indicate that validator $i\in B$ fails round~$j$. The $X_{ij}$ are
 independent across rounds; across validators they are exchangeable with pairwise
-correlation $\rhof\in[0,1)$, and $\rhof=0$ is taken to mean full independence
-(zero correlation alone would not suffice). The effective sample size of their
+correlation $\rhof\in[0,1)$; for $\rhof=0$ the $X_{ij}$ are additionally
+assumed mutually independent (zero pairwise correlation does not imply it). The effective sample size of their
 mean is reduced by the design effect $1+(\kf-1)\rhof$ in the sense of
 Kish~\cite{kish1965}.
 \end{Assumption}
@@ -41,7 +41,7 @@ the one-sided lower endpoint $\underline{\TPSn}_{1-\epsp}$ uses $\zq_{1-\epsp}$.
 The interval is conditional on $(\csat,\theta)$: $\hat V$ carries only the OLS
 covariance, so sizing evaluates it inside the OLS grid, where $(\csat,\theta)$ do
 not enter. A residual bootstrap~\cite{efron1993} supplies empirical quantiles
-when residual normality is doubtful; coverage is checked on held-out validator
+when residual normality is doubtful; coverage is checked on held-out
 counts (Section~\ref{sec:exp}).
 
 With $\kf=\lceil\phi\n\rceil$, a miss means that no member of $B$ is flagged, so
@@ -80,7 +80,7 @@ $\nmin$ is derived: the detection constraint is relaxed (not enforced). Reported
 windows use $\nmin=\resNminCase$ ($3f+1$ with
 $f=1$) and are set by throughput alone. The two-constraint program needs a
 detector with calibrated per-round parameters and $J$ bounded away from zero;
-its trade-off is not demonstrated here.
+its trade-off is not demonstrated.
 
 \subsection{The sizing program}
 
@@ -109,7 +109,7 @@ in $\log\n$ with vertex at $\n\approx\resVertexN$, hence nondecreasing for
 $\n\ge7$; since $\zq_{1-\epsp}\ge0$ for $\epsp\le\tfrac12$ and $\beta>0$, $h$ is
 then strictly decreasing for $\n\ge7$ (analytically). For $4\le\n\le7$ it is
 only checked numerically: $h(4)=\resHFour>h(5)=\resHFive>h(6)=\resHSix>h(7)=\resHSeven$
-(at the sizing scale $\kappaScale$ of Section~\ref{sec:case}).
+(at the $\kappaScale$ of Section~\ref{sec:case}).
 
 \begin{Proposition}[Feasibility window]
 \label{prop:window}
@@ -135,5 +135,5 @@ stated constraints: the architecture must change, not merely the provisioning.
 Protocol-efficient sizes are $\n=3f+1$; a procurement decision intersects the
 window with $\{3f+1\}$. Proposition~\ref{prop:window} is the intersection of two
 monotone constraints \cite{charnes1959,nemirovski2007}, an elementary result; with
-the heuristic~\eqref{eq:pmiss} the scheme is conditional and the window is not
-a reliability guarantee.
+the heuristic~\eqref{eq:pmiss} the window is conditional, not a reliability
+guarantee.

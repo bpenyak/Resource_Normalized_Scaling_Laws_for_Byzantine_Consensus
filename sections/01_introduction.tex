@@ -25,8 +25,8 @@ we do not re-measure the earlier studies.
 The central methodological contribution is resource-normalized measurement
 (\RNM{}): a fixed CPU quota~$\q$ per validator and $\TPSn=\TPS/\q$, intended to
 separate consensus cost from host contention; where the aggregate cap leaves
-host headroom it stabilizes the exponent at a fixed quota, although the
-exponent still depends on the quota level (Section~\ref{sec:exp}).
+host headroom it yields a calibration at a fixed quota, but normalized
+throughput is not quota-invariant (Section~\ref{sec:exp}).
 Analytically, under the unsaturated
 bi-factor model with zero-mean noise,
 $\ahat_{m}\xrightarrow{\Prob}\gamma\lambda-\beta$ along a concurrency path

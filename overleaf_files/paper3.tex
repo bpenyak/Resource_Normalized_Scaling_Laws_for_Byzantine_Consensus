@@ -41,16 +41,16 @@ Planning from Commodity-CI Measurements}
 \received{29 July 2026}
 
 \abstract{%
-Sizing a permissioned BFT validator set for \mbox{e-governance} trades
-consensus throughput, which falls with~$\n$, against fault-detection power,
-which rises with it. We propose resource-normalized measurement with a fixed
+Sizing a permissioned BFT validator set for \mbox{e-governance} requires
+balancing consensus throughput, which falls with~$\n$, against fault-detection
+power, which rises with it. We propose resource-normalized measurement with a fixed
 per-validator CPU cap; show that, in the unsaturated bi-factor model with
 zero-mean noise, the single-factor OLS exponent tends to
 $\gamma\lambda-\beta$ (an \mbox{omitted-variable} bias); and formulate
 chance-constrained sizing with feasible set $[\nmin,\nmax]$. On four-core
 public CI, calibrated under an assumed one-core headroom for the load generator
-and the OS ($\n\le\resCalibNmax$), the exponent is stable at a fixed quota but
-quota-dependent; the measured detector is near chance (AUC$\,=\,\resAuc$), so
+and the OS ($\n\le\resCalibNmax$), normalized throughput is not
+quota-invariant; the measured detector is near chance (AUC$\,=\,\resAuc$), so
 the detection constraint cannot be evaluated and is relaxed. The window is
 degenerate; the main output is a conditional hardware scale-up scenario under
 the linear-quota assumption, which extrapolates $\approx\resKappaQuotaRatio$
@@ -76,16 +76,16 @@ planning, chance-constrained optimization, e-governance}
 
 \abstractUkr{%
 Визначення розміру BFT-множини валідаторів для електронного урядування
-узгоджує пропускну здатність, що спадає з~$\n$, із силою виявлення відмов, що
-з~$\n$ зростає. Запропоновано ресурсно-нормоване вимірювання з фіксованим
+потребує балансу між пропускною здатністю, що зазвичай спадає з~$\n$, і силою
+виявлення відмов, що з~$\n$ зазвичай зростає. Запропоновано ресурсно-нормоване вимірювання з фіксованим
 CPU-обмеженням валідатора; показано, що за ненасиченої двофакторної моделі з шумом
 нульового середнього однофакторний показник МНК прямує до
 $\gamma\lambda-\beta$ (зміщення через пропущену змінну); сформульовано задачу з
 імовірнісними обмеженнями та вікном $[\nmin,\nmax]$. На чотириядерній
 публічній CI, відкаліброваній за припущення про резерв одного ядра для
-генератора навантаження та ОС ($\n\le\resCalibNmax$), показник стабільний за
-фіксованої квоти,
-але залежить від її рівня; виміряний детектор близький до випадкового
+генератора навантаження та ОС ($\n\le\resCalibNmax$), нормована пропускна
+здатність не інваріантна щодо квоти, тож коефіцієнти чинні лише за
+відкаліброваної квоти; виміряний детектор близький до випадкового
 (AUC$\,=\,\resAuc$), тож детекційне обмеження неможливо оцінити, і його
 послаблено. Вікно вироджене; основний результат --- умовний сценарний розрахунок
 масштабування апаратури за припущення лінійної залежності пропускної здатності від

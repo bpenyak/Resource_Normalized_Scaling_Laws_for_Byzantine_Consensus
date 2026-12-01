@@ -30,7 +30,8 @@ $\approx\resCoreHours$ core-годин, $\n_{\max}=\resNmaxMeasured$; робоч
 $\cc\in\{1,2,4,8,16\}$. Вона дає
 $\beta=\resBeta\pm\resBetaSE$ і $\gamma=\resGamma\pm\resGammaSE$
 ($R^{2}=\resRsq$; табл.~\ref{tab:results}). Додавання $\n=13,16$, де $\n\q$
-досягає чотирьох ядер хоста, піднімає $\beta$ до
+перевищує припущений триядерний бюджет і при $\n=16$ досягає чотирьох ядер
+хоста, піднімає $\beta$ до
 $\resBetaFull\pm\resBetaFullSE$ (на $\resBetaGapFull$ стандартної похибки вище
 за основне; локально $\approx\resBetaLocalA$, $\resBetaLocalB$, $\resBetaLocalC$
 на $\n=4$--$7$, $7$--$13$, $13$--$16$ при $\cc=16$), що пояснюємо конкуренцією
@@ -92,21 +93,32 @@ $\kappaScale=\resKappa$; вікно $[\resNminCase,\resNmaxCase]$; штрихп�
 \end{figure}
 
 \emph{X2 --- режим квот.}
-X2 вимірює $\n\in\{4,7,13\}$ при $\cc=16$ за $\resXtwoRepsMin$--$\resXtwoRepsMax$
-прогонів у комірці. Частковий $F$-тест взаємодії
-квота\,$\times\log\n$ відхиляє спільний нахил
-($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$):
-$\beta=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
-$\resBetaQhigh\pm\resBetaQhighSE$ при $\q=0.20,0.25,0.33$. Нормована
-пропускна здатність $\TPS/\q$ також не стала за~$\q$: від $\q=0.25$ до $0.33$ вона
-змінюється в $\resQRatioNFour$, $\resQRatioNSeven$, $\resQRatioNThirteen$ раза при
+X2 вимірює $\n\in\{4,7,13\}$, $\cc=16$, $\q\in\{0.20,0.25,0.33\}$ за
+$\resXtwoCells$ прогонів у комірках при $\n=4,7,13$ (за зростанням~$\q$),
+усього $\resXtwoRuns$. Одиниця аналізу --- один прогін (CI-job); тести ---
+$F$-тести МНК на рівні прогонів для моделі
+$\log\TPSn_{i}=a_{\q_{i}}+b_{\q_{i}}\log\n_{i}+e_{i}$ за припущення незалежних
+прогонів і гомоскедастичних нормальних похибок~$e_{i}$. Нахили за квотами:
+$\beta=-b_{\q}=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
+$\resBetaQhigh\pm\resBetaQhighSE$. Спільний нахил ($b_{\q}\equiv b$; без
+взаємодії квота\,$\times\log\n$) не
+відхиляється ($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$; низька
+потужність), але спільний закон ($a_{\q}\equiv a$, $b_{\q}\equiv b$) відхиляється
+($F_{\resQinvJointDfOne,\resQinvJointDfTwo}=\resQinvJointF$,
+$p=\resQinvJointP$): від $\q=0.25$ до $0.33$ величина $\TPS/\q$ змінюється в
+$\resQRatioNFour$, $\resQRatioNSeven$, $\resQRatioNThirteen$ раза при
 $\n=4,7,13$ (при $\n=4$ пропускна здатність лишається близько
-$\resTpsQhighNfour$~TPS, можлива не-CPU стеля), тож
-Припущення~\ref{as:separable} порушується в обох напрямках, а при $\n=13$
-сумарне обмеження $\approx4.3$ ядра
-перевищує ємність хоста, тобто виходить за Означення~\ref{def:rnm}. Отже,
-\RNM{} стабілізує $\beta$ за фіксованої квоти, але не робить його незалежним
-від квоти; коефіцієнти звітовано при $\q=0.25$.
+$\resTpsQhighNfour$~TPS, можлива не-CPU стеля). Це відхиляє точну
+інваріантність $\TPSn$ щодо квоти й показує відхилення в обох напрямках від
+пропорційної моделі ($r=0$), але саме по собі не відхиляє обмеження на залишок
+$|r|\le C\q$ у Припущенні~\ref{as:separable}. При $\n=13$
+обмеження $\n\q$ дорівнює $3.25$ для $\q=0.25$, що більше за $Q-Q_{0}=3$, і
+$\approx4.3$ для $\q=0.33$, що перевищує ємність хоста; на $\resQinvRnmRuns$
+прогонах з $\n\q\le3$ нахили різняться
+($F_{\resQinvRnmDfOne,\resQinvRnmDfTwo}=\resQinvRnmF$, $p=\resQinvRnmP$), але
+для $\q\ge0.25$ лише через $\n\in\{4,7\}$ і плато при $\n=4$. Отже, X2
+показує відмінності між режимами, а не чистий ефект квоти всередині \RNM{};
+коефіцієнти звітовано при $\q=0.25$.
 
 \emph{X4 --- затримка.}
 На власній сітці ($\n\in\{7,13\}$, $\cc=16$, $\q=0.25$) X4 дає
@@ -143,7 +155,7 @@ $\ahat$ при $\lambda=0,1$ &
   X3b \\
 $\beta$ при $q=0.20,0.25,0.33$ &
   $\resBetaQlow$, $\resBetaQmid$, $\resBetaQhigh$ &
-  X2, $p=\resQinvP$ \\
+  X2, $p_{\mathrm{inter}}=\resQinvP$ \\
 $\beta$ при RTT $0,25,50,100,200$~мс &
   $\resBetaRttZero$, $\resBetaRttTwentyFive$, $\resBetaRttFifty$,
   $\resBetaRttHundred$, $\resBetaRttHigh$ &

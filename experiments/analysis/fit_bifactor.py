@@ -14,7 +14,7 @@ so ``T0``, ``gamma`` and ``beta`` come from ordinary least squares; ``c*`` and
 sweep with the linear coefficients held fixed.
 
 Also performed here:
-  * the q-invariance ANCOVA of Statement 1 (experiment X2);
+  * the quota tests of experiment X2 (run-level, X2 runs only);
   * the empirical check of Theorem 1 by re-sampling the factorial grid along
     artificial concurrency paths log c = lambda * log n + mu (experiment X3b);
   * a comparison against the linear, single-factor, Amdahl and USL models.
@@ -38,6 +38,10 @@ from scipy.optimize import curve_fit
 SMALL_N_MAX = 9
 CALIB_N_MAX = 11
 LOCAL_SLOPE_NODES = (4, 7, 13, 16)
+# RNM validity region n*q <= Q - Q0 (Definition 1): four-core host, one core
+# assumed for the load generator and the OS.
+HOST_CORES = 4.0
+HEADROOM_CORES = 1.0
 
 
 # --------------------------------------------------------------------------- #
@@ -215,8 +219,48 @@ def fit_saturation(df: pd.DataFrame, log_T0: float, gamma: float,
 # X2: q-invariance
 # --------------------------------------------------------------------------- #
 
-def q_invariance(df: pd.DataFrame) -> dict:
-    """ANCOVA partial F-test of H0: the slope in log n does not depend on q."""
+def _partial_f(y: np.ndarray, restricted: np.ndarray,
+               full: np.ndarray) -> dict:
+    """Partial F-test of a nested restricted model against the full one."""
+    def rss(X):
+        coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+        r = y - X @ coef
+        return float(r @ r)
+
+    rss_r, rss_f = rss(restricted), rss(full)
+    df1 = full.shape[1] - restricted.shape[1]
+    df2 = len(y) - full.shape[1]
+    if df1 <= 0 or df2 <= 0 or rss_f <= 0:
+        return {"f_stat": float("nan"), "df1": int(df1), "df2": int(df2),
+                "p_value": float("nan"), "note": "degenerate design"}
+    f_stat = ((rss_r - rss_f) / df1) / (rss_f / df2)
+    return {"f_stat": float(f_stat), "df1": int(df1), "df2": int(df2),
+            "p_value": float(1.0 - stats.f.cdf(f_stat, df1, df2))}
+
+
+def _quota_tests(sub: pd.DataFrame, quotas: list) -> tuple[dict, dict]:
+    """Interaction test (common slope, quota-specific intercepts) and joint
+    test (common slope and intercept) of log TPS~ on log n across quotas."""
+    y = sub["log_tps"].to_numpy()
+    log_n = sub["log_n"].to_numpy()
+    base = np.column_stack([np.ones(len(sub)), log_n])
+    dummies = [(sub["quota"] == q).to_numpy().astype(float).reshape(-1, 1)
+               for q in quotas[1:]]
+    slopes = [d * log_n.reshape(-1, 1) for d in dummies]
+    additive = np.hstack([base] + dummies)
+    full = np.hstack([additive] + slopes)
+    return _partial_f(y, additive, full), _partial_f(y, base, full)
+
+
+def q_invariance(df: pd.DataFrame, host_cores: float = HOST_CORES,
+                 headroom: float = HEADROOM_CORES) -> dict:
+    """Quota tests on the X2 design; the unit of analysis is one run.
+
+    ``interaction`` tests H0: common slope in log n given quota-specific
+    intercepts (quota x log n interaction). ``joint`` tests H0: one law
+    (slope and intercept) for all quotas, i.e. quota invariance of TPS/q.
+    ``rnm`` repeats the interaction test on cells with n*q <= Q - Q0.
+    """
     sub = df[df["quota"].notna()].copy()
     quotas = sorted(sub["quota"].unique())
     if len(quotas) < 2:
@@ -228,33 +272,22 @@ def q_invariance(df: pd.DataFrame) -> dict:
         d = sub[sub["quota"] == q]
         if d["n"].nunique() >= 2:
             slope, _, _, _, stderr = stats.linregress(d["log_n"], d["log_tps"])
-            beta_by_q[str(q)] = {"beta": float(-slope), "se": float(stderr)}
+            beta_by_q[str(q)] = {"beta": float(-slope), "se": float(stderr),
+                                 "runs": int(len(d))}
 
-    y = sub["log_tps"].to_numpy()
-    base = np.column_stack([np.ones(len(sub)), sub["log_n"].to_numpy()])
-    inter = [base]
-    for q in quotas[1:]:
-        inter.append(((sub["quota"] == q).to_numpy().astype(float)
-                      * sub["log_n"].to_numpy()).reshape(-1, 1))
-        inter.append((sub["quota"] == q).to_numpy().astype(float).reshape(-1, 1))
-    full = np.hstack(inter)
-
-    def rss(X):
-        coef, *_ = np.linalg.lstsq(X, y, rcond=None)
-        r = y - X @ coef
-        return float(r @ r)
-
-    rss_r, rss_f = rss(base), rss(full)
-    df1 = full.shape[1] - base.shape[1]
-    df2 = len(y) - full.shape[1]
-    if df1 <= 0 or df2 <= 0 or rss_f <= 0:
-        return {"p_value": float("nan"), "note": "degenerate design",
-                "beta_by_quota": beta_by_q}
-
-    f_stat = ((rss_r - rss_f) / df1) / (rss_f / df2)
-    p = float(1.0 - stats.f.cdf(f_stat, df1, df2))
-    return {"f_stat": float(f_stat), "df1": int(df1), "df2": int(df2),
-            "p_value": p, "beta_by_quota": beta_by_q}
+    interaction, joint = _quota_tests(sub, quotas)
+    in_rnm = sub[sub["n"] * sub["quota"] <= host_cores - headroom + 1e-9]
+    rnm_interaction, _ = _quota_tests(in_rnm, quotas)
+    out = dict(interaction)
+    out.update({
+        "test": "quota x log n interaction (common slope, quota intercepts)",
+        "n_runs": int(len(sub)),
+        "joint": joint,
+        "rnm": dict(rnm_interaction, n_runs=int(len(in_rnm)),
+                    max_nq=float(host_cores - headroom)),
+        "beta_by_quota": beta_by_q,
+    })
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -538,8 +571,11 @@ def main() -> int:
 
     (args.out / "fit.json").write_text(json.dumps(fit, indent=2),
                                        encoding="utf-8")
+    # Only X2 varies the quota at a common (n, c) design; pooling the other
+    # q=0.25 campaigns would mix concurrency levels into the quota contrast.
     (args.out / "qinvariance.json").write_text(
-        json.dumps(q_invariance(clean), indent=2), encoding="utf-8")
+        json.dumps(q_invariance(clean[clean["experiment"] == "X2"]), indent=2),
+        encoding="utf-8")
 
     conf = confounding_check(clean[clean["n"] <= args.calib_n_max],
                              fit["gamma"], fit["beta"])

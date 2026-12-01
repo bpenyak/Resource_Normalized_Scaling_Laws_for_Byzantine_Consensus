@@ -203,6 +203,18 @@ def main() -> int:
     e.num("resQinvF", qinv.get("f_stat"), "{:.2f}", todo="X2 F statistic")
     e.num("resQinvDfOne", qinv.get("df1"), "{:.0f}", todo="X2 df1")
     e.num("resQinvDfTwo", qinv.get("df2"), "{:.0f}", todo="X2 df2")
+    e.num("resXtwoRuns", qinv.get("n_runs"), "{:.0f}", todo="X2 runs")
+    joint = qinv.get("joint", {}) or {}
+    e.num("resQinvJointP", joint.get("p_value"), todo="X2 joint p-value")
+    e.num("resQinvJointF", joint.get("f_stat"), "{:.2f}", todo="X2 joint F")
+    e.num("resQinvJointDfOne", joint.get("df1"), "{:.0f}", todo="X2 joint df1")
+    e.num("resQinvJointDfTwo", joint.get("df2"), "{:.0f}", todo="X2 joint df2")
+    rnm = qinv.get("rnm", {}) or {}
+    e.num("resQinvRnmP", rnm.get("p_value"), todo="X2 RNM-region p-value")
+    e.num("resQinvRnmF", rnm.get("f_stat"), "{:.2f}", todo="X2 RNM-region F")
+    e.num("resQinvRnmDfOne", rnm.get("df1"), "{:.0f}", todo="X2 RNM df1")
+    e.num("resQinvRnmDfTwo", rnm.get("df2"), "{:.0f}", todo="X2 RNM df2")
+    e.num("resQinvRnmRuns", rnm.get("n_runs"), "{:.0f}", todo="X2 RNM runs")
     ds = load_csv(args.inp / "dataset.csv")
 
     def x2_tps(q: float, n: int):
@@ -228,9 +240,16 @@ def main() -> int:
                  & (ds["rtt_ms"] == 0)].groupby(["n", "quota"]).size()
         e.num("resXtwoRepsMin", int(x2c.min()), "{:.0f}", todo="X2 min reps")
         e.num("resXtwoRepsMax", int(x2c.max()), "{:.0f}", todo="X2 max reps")
+        # runs per (n, q) cell: one "a/b/c" group per n over increasing q
+        x2_q = sorted(x2c.index.get_level_values("quota").unique())
+        x2_n = sorted(x2c.index.get_level_values("n").unique())
+        e.raw("resXtwoCells", ", ".join(
+            "/".join(str(int(x2c.get((n, q), 0))) for q in x2_q)
+            for n in x2_n), todo="X2 runs per cell")
     else:
         e.num("resXtwoRepsMin", None, todo="X2 min reps")
         e.num("resXtwoRepsMax", None, todo="X2 max reps")
+        e.raw("resXtwoCells", None, todo="X2 runs per cell")
 
     def se_at(q: str):
         for key, val in by_q.items():

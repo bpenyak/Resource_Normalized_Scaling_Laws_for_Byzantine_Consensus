@@ -14,7 +14,7 @@ A campaign follows the \emph{\RNM{} protocol} with quota~$\q$ if every validator
 container receives the same CPU quota and memory limit independently of~$\n$,
 with aggregate cap $\n\q\le Q-Q_{0}$, where $Q_{0}$ is headroom for the load
 generator and the OS. Normalized throughput is $\TPSn\eqdef\TPS/\q$; all
-throughputs fitted below are normalized.
+fitted throughputs are normalized.
 \end{Def}
 
 A CFS quota is an upper bound on CPU time, not a guaranteed allocation, and
@@ -33,15 +33,19 @@ constant~$C$ independent of~$(\n,\cc)$.
 
 \paragraph{What the assumption implies.}
 Let $s_x$ be the standard deviation of $\log\n$ over the design. For a power-law
-factor $\Phi\propto\n^{-\beta}$, the OLS slope of $\log\TPSn$ on $\log\n$ at
-fixed concurrency shifts with the quota by at most $2C\q/s_x$
+factor $\Phi\propto\n^{-\beta}$, at a fixed quota~$\q$ the deviation of the OLS
+slope of $\log\TPSn$ on $\log\n$ (at fixed concurrency) from the $\Phi$-law
+slope $-\beta$ is at most $2C\q/s_x$
 (Cauchy--Schwarz). The slope is unchanged by quota-dependent deviations whose
 log-residual is orthogonal to $\log\n$; independence of $r$ from~$\n$ is
 sufficient for this but not necessary, and the bound $|r|\le C\q$ implies
-neither. Quota invariance is thus
-a testable property, not a consequence. Section~\ref{sec:exp} tests it across
-$\q\in\{0.20,0.25,0.33\}$ and rejects it: \RNM{} stabilizes
-$\beta$ at a fixed quota rather than making it quota-free. The calibrated model
+neither. Exact proportionality of throughput to the quota is $r=0$; quota
+invariance of $\TPSn=\Phi(1+r)$ is weaker, requiring only that $r$ not depend
+on~$\q$; both differ from the bound $|r|\le C\q$ and are testable properties,
+not consequences. Section~\ref{sec:exp} tests quota invariance across
+$\q\in\{0.20,0.25,0.33\}$ and rejects it, while the evidence on
+the slope alone is inconclusive: \RNM{} fixes the calibration regime rather
+than making it quota-free. The calibrated model
 is reported at $\q=0.25$; outside that regime the coefficients must be re-fit.
 
 \begin{Def}[Bi-factor scaling characterization]
@@ -63,7 +67,8 @@ $\gfun$ rises as $\cc^{\gamma}$, peaks near $\cc\approx\resCpeak$ and tends to $
 as $\cc\to\infty$: a congestion roll-off, not a saturation asymptote. Only
 $\cc\le64$ is empirically supported; the limit is a property of the function,
 not of the system. The single-factor model
-is the case $\gfun\equiv1$ ($\gamma=0$, $\csat\to\infty$).
+is the limiting nested case $\gfun\equiv1$ ($\gamma\to0$, $\csat\to\infty$),
+outside the parameter space above.
 We estimate $(\Tzero,\gamma,\beta)$ by OLS on the unsaturated sweep, so inside
 that grid the fitted law is $\Tzero\cc^{\gamma}\n^{-\beta}$ and any curvature is
 absorbed in $\gamma$; $(\csat,\theta)$ come from a separate nonlinear fit on the
@@ -114,5 +119,5 @@ single-factor slope a consistent estimate of~$-\beta$.
 Under the unsaturated bi-factor model, laboratories measuring along
 $\lambda_{1}\ne\lambda_{2}$ obtain exponents differing by
 $\gamma(\lambda_{1}-\lambda_{2})$; without reporting~$\lambda$, single-factor
-exponents should not be treated as transferable protocol properties.
+exponents are not transferable protocol properties.
 \end{Corollary}

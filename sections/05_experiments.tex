@@ -28,8 +28,9 @@ reference quota with $\n\in\{4,5,7,9,11\}$ ($\n\q\le\resCalibNQ$, leaving at
 least one of the four cores for the generator and OS; this headroom is not
 measured) and $\cc\in\{1,2,4,8,16\}$. It gives
 $\beta=\resBeta\pm\resBetaSE$ and $\gamma=\resGamma\pm\resGammaSE$
-($R^{2}=\resRsq$, $\hat\sigma=\resSigmaRes$, $\Tzero=\resTzero$). Adding $\n=13,16$, where $\n\q$
-reaches the host's four cores, raises $\beta$ to $\resBetaFull\pm\resBetaFullSE$
+($R^{2}=\resRsq$, $\hat\sigma=\resSigmaRes$, $\Tzero=\resTzero$). Adding
+$\n=13,16$, where $\n\q$ exceeds the assumed three-core budget and reaches the
+four host cores at $\n=16$, raises $\beta$ to $\resBetaFull\pm\resBetaFullSE$
 ($\resBetaGapFull$ standard errors above the primary), which we attribute to host
 contention outside the protocol's validity region; a refit on
 $\n\le\resSmallNmax$ gives
@@ -90,20 +91,30 @@ calibration limit $\n=\resCalibNmax$}
 \end{figure}
 
 \emph{X2 --- quota regime.}
-X2 measures $\n\in\{4,7,13\}$ at $\cc=16$ with $\resXtwoRepsMin$--$\resXtwoRepsMax$
-runs per cell. The partial $F$-test for
-quota\,$\times\log\n$ interaction rejects a common slope
-($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$):
-$\beta=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
-$\resBetaQhigh\pm\resBetaQhighSE$ at $\q=0.20,0.25,0.33$. Normalized
-throughput $\TPS/\q$ is not constant in~$\q$ either: from $\q=0.25$ to $0.33$ it
-changes by factors $\resQRatioNFour$, $\resQRatioNSeven$, $\resQRatioNThirteen$ at
-$\n=4,7,13$ (at $\n=4$ throughput stays at $\approx\resTpsQhighNfour$~TPS, a
-possible non-CPU ceiling), so Assumption~\ref{as:separable} fails in both
-directions, and at $\n=13$ the aggregate cap of $\approx4.3$ cores exceeds the
-host, outside Definition~\ref{def:rnm}. \RNM{} thus
-stabilizes $\beta$ at a fixed quota but does not make it quota-free;
-coefficients are reported at $\q=0.25$.
+X2 measures $\n\in\{4,7,13\}$, $\cc=16$, $\q\in\{0.20,0.25,0.33\}$ with
+$\resXtwoCells$ runs per cell at $\n=4,7,13$ (over increasing~$\q$),
+$\resXtwoRuns$ in all. The unit of analysis is one run (CI job); the tests are
+run-level OLS $F$-tests of
+$\log\TPSn_{i}=a_{\q_{i}}+b_{\q_{i}}\log\n_{i}+e_{i}$, assuming independent runs
+and homoscedastic normal errors~$e_{i}$. Per-quota slopes are
+$\beta=-b_{\q}=\resBetaQlow\pm\resBetaQlowSE$, $\resBetaQmid\pm\resBetaQmidSE$,
+$\resBetaQhigh\pm\resBetaQhighSE$. A common slope ($b_{\q}\equiv b$; no
+quota\,$\times\log\n$ interaction) is not rejected
+($F_{\resQinvDfOne,\resQinvDfTwo}=\resQinvF$, $p=\resQinvP$; low power), but a
+common law ($a_{\q}\equiv a$, $b_{\q}\equiv b$) is
+($F_{\resQinvJointDfOne,\resQinvJointDfTwo}=\resQinvJointF$,
+$p=\resQinvJointP$): from $\q=0.25$ to $0.33$, $\TPS/\q$ changes by factors
+$\resQRatioNFour$, $\resQRatioNSeven$, $\resQRatioNThirteen$ at $\n=4,7,13$ (at
+$\n=4$ throughput stays at $\approx\resTpsQhighNfour$~TPS, a possible non-CPU
+ceiling). This rejects exact quota invariance of~$\TPSn$ and shows departures
+in both directions from the proportional model ($r=0$); it does not by itself
+reject the bounded remainder $|r|\le C\q$ of Assumption~\ref{as:separable}. At $\n=13$
+the cap $\n\q$ is $3.25$ for $\q=0.25$, beyond $Q-Q_{0}=3$, and $\approx4.3$ for
+$\q=0.33$, beyond the host; on the $\resQinvRnmRuns$ runs with $\n\q\le3$ slopes
+differ ($F_{\resQinvRnmDfOne,\resQinvRnmDfTwo}=\resQinvRnmF$,
+$p=\resQinvRnmP$), but for $\q\ge0.25$ only via $\n\in\{4,7\}$ and the $\n=4$
+plateau. X2 thus shows regime differences, not a pure quota effect inside
+\RNM{}; coefficients are reported at $\q=0.25$.
 
 \emph{X4 --- latency.}
 On its own grid ($\n\in\{7,13\}$, $\cc=16$, $\q=0.25$), X4 gives
@@ -111,7 +122,7 @@ $\beta=\resBetaRttZero$ at $0$~ms and $\resBetaRttHigh$ at $200$~ms RTT
 ($\Delta\beta=\resDeltaBetaRtt$; $\resBetaRttTwentyFive$, $\resBetaRttFifty$,
 $\resBetaRttHundred$ at $25$, $50$, $100$~ms). The baseline is a two-point slope
 from four runs, within $\resBetaRttGap$ standard errors of the primary fit;
-intermediate RTTs are non-monotone, so X4 indicates the direction and rough
+intermediate RTTs are non-monotone, so X4 gives the direction and rough
 size of the WAN penalty, not a latency law.
 
 \emph{X5 --- detector.}
